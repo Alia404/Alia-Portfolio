@@ -1,0 +1,45 @@
+-- ============================================================================
+-- Project 2: Power BI DAX Measures (On-Demand Service Booking Dashboard)
+-- ============================================================================
+
+-- 1. Total Booking Requests
+Total Bookings = COUNTROWS(bookings)
+
+-- 2. Completed Bookings Count
+Completed Bookings = 
+CALCULATE(
+    COUNTROWS(bookings),
+    bookings[Booking_Status] = "Success"
+)
+
+-- 3. Net Realized Revenue (Only Completed Bookings)
+Net Realized Revenue = 
+CALCULATE(
+    SUM(bookings[Booking_Value]),
+    bookings[Booking_Status] = "Success"
+)
+
+-- 4. Fulfillment Rate % (Match & Completion Rate)
+Fulfillment Rate % = DIVIDE([Completed Bookings], [Total Bookings], 0)
+
+-- 5. Overall Cancellation / Unfulfilled Rate %
+Cancellation Rate % = 
+DIVIDE(
+    CALCULATE(COUNTROWS(bookings), bookings[Booking_Status] <> "Success"),
+    [Total Bookings],
+    0
+)
+
+-- 6. Average Customer Rating (Completed Bookings)
+Avg Customer Rating = 
+CALCULATE(
+    AVERAGE(bookings[Customer_Rating]),
+    bookings[Booking_Status] = "Success"
+)
+
+-- 7. Average Service Partner Rating (Completed Bookings)
+Avg Partner Rating = 
+CALCULATE(
+    AVERAGE(bookings[Driver_Ratings]),
+    bookings[Booking_Status] = "Success"
+)

@@ -1,0 +1,36 @@
+-- ============================================================================
+-- Project 3: Power BI DAX Measures (Hyperlocal Category & Store Tracker)
+-- ============================================================================
+
+-- 1. Total Category Revenue
+Total Revenue = SUM('Hyperlocal_Store_Orders'[Sales])
+
+-- 2. Average Order Value (AOV)
+Average Order Value = AVERAGE('Hyperlocal_Store_Orders'[Sales])
+
+-- 3. Total Order Volume
+Order Volume = COUNTROWS('Hyperlocal_Store_Orders')
+
+-- 4. Average Customer Rating
+Average Customer Rating = AVERAGE('Hyperlocal_Store_Orders'[Rating])
+
+-- 5. Average Product Visibility Score
+Average Item Visibility = AVERAGE('Hyperlocal_Store_Orders'[Item Visibility])
+
+-- 6. Revenue Share % (of all revenue; use with City Tier / Outlet Type to match SQL query 3)
+Revenue Share % = 
+DIVIDE(
+    [Total Revenue],
+    CALCULATE([Total Revenue], ALL('Hyperlocal_Store_Orders')),
+    0
+)
+
+-- ============================================================================
+-- Field Parameter Setup (Modeling -> New Parameter -> Fields -> Name: "Select Metric"):
+-- Select Metric = {
+--     ("Total Revenue", NAMEOF('Hyperlocal_Store_Orders'[Total Revenue]), 0),
+--     ("Average Order Value", NAMEOF('Hyperlocal_Store_Orders'[Average Order Value]), 1),
+--     ("Order Volume", NAMEOF('Hyperlocal_Store_Orders'[Order Volume]), 2),
+--     ("Average Customer Rating", NAMEOF('Hyperlocal_Store_Orders'[Average Customer Rating]), 3)
+-- }
+-- ============================================================================
